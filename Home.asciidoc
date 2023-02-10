@@ -12,6 +12,14 @@ O que chamamos de núcleo da linguagem https://github.com/DesignLiquido/delegua[
 
 A separação foi necessária porque o núcleo da linguagem é usado em aplicações que não estão necessariamente no Node.js. Antigamente o recurso era contornado usando o https://browserify.org/[Browserify], mas isso virou um problema ao usar a bibliotecas em aplicações que usam _frameworks_ baseados no Webpack, como React e Vue.js. É possível usar o Browserify, mas fica impossível depurar o código decentemente ao realizar a geração dos fontes pelo Browserify. 
 
+## Componentes internos
+
+Delégua Node possui todos os componentes do núcleo da linguagem e mais alguns:
+
+* Um importador, classe responsável por abrir um arquivo de fonte, analisá-lo e, caso o conteúdo esteja semanticamente correto, prover a lista de declarações para os demais componentes. Dentro do importador, vivem outros dois componentes:
+  - Um lexador, ou analisador léxico, que obtém todos os lexemas (ou [radicais](https://pt.wikipedia.org/wiki/Radical_(lingu%C3%ADstica))) do código e os transforma em _tokens_ (ou símbolos), que são unidades de categorização de função linguística, como literais, variáveis, funções, classes etc.
+  - Um _parser_, ou analisador sintático, que confere todos os símbolos definidos pelo lexador e transforma-os em estruturas de alto nível, que serão usadas para a execução lógica do código.
+
 ## Compatibilidade com bibliotecas do JavaScript
 
 Em teoria, Delégua Node suporta qualquer biblioteca Node.js no padrão do NPM. Por exemplo, se quisermos usar a biblioteca https://lodash.com[Lodash], uma conhecida biblioteca para tratamento de estruturas de dados, podemos usar o seguinte:
