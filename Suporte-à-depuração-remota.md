@@ -1,4 +1,4 @@
-Delégua possui, a partir da versão 0.4.0, suporte à depuração (_debug_). Para utilizar, use o comando:
+Delégua Node possui suporte à depuração (_debug_) remota. Para utilizar, use o comando:
 
 ```bash
 delegua -D ./meu/arquivo/de/teste.delegua
