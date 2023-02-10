@@ -8,13 +8,13 @@ Delégua começou tendo como base o código-fonte de Égua até a versão 1.2.0,
 
 ## O núcleo da linguagem
 
-O que chamamos de núcleo da linguagem [é implementado em outro repositório](https://github.com/DesignLiquido/delegua). Lá temos as definições básicas de lexadores, avaliadores sintáticos e interpretadores. Neste repositório, aumentamos essas capacidades adicionando suporte ao Node.js, como capacidade de trabalhar com diversos arquivos (recurso de importação), suporte à depuração remota e acesso ao NPM.
+O que chamamos de https://github.com/DesignLiquido/delegua[é implementado em outro repositório]. Lá temos as definições básicas de lexadores, avaliadores sintáticos e interpretadores. Neste repositório, aumentamos essas capacidades adicionando suporte ao Node.js, como capacidade de trabalhar com diversos arquivos (recurso de importação), suporte à depuração remota e acesso ao NPM.
 
-A separação foi necessária porque o núcleo da linguagem é usado em aplicações que não estão necessariamente no Node.js. Antigamente o recurso era contornado usando o [Browserify](https://browserify.org/), mas isso virou um problema ao usar a bibliotecas em aplicações que usam _frameworks_ baseados no Webpack, como React e Vue.js. É possível usar o Browserify, mas fica impossível depurar o código decentemente ao realizar a geração dos fontes pelo Browserify. 
+A separação foi necessária porque o núcleo da linguagem é usado em aplicações que não estão necessariamente no Node.js. Antigamente o recurso era contornado usando o https://browserify.org/[Browserify], mas isso virou um problema ao usar a bibliotecas em aplicações que usam _frameworks_ baseados no Webpack, como React e Vue.js. É possível usar o Browserify, mas fica impossível depurar o código decentemente ao realizar a geração dos fontes pelo Browserify. 
 
 ## Compatibilidade com bibliotecas do JavaScript
 
-Em teoria, Delégua Node suporta qualquer biblioteca Node.js no padrão do NPM. Por exemplo, se quisermos usar a biblioteca [Lodash](https://lodash.com/), uma conhecida biblioteca para tratamento de estruturas de dados, podemos usar o seguinte:
+Em teoria, Delégua Node suporta qualquer biblioteca Node.js no padrão do NPM. Por exemplo, se quisermos usar a biblioteca https://lodash.com[Lodash], uma conhecida biblioteca para tratamento de estruturas de dados, podemos usar o seguinte:
 
 ```js
 // Para isso funcionar, a biblioteca `lodash` precisa estar instalada ou no projeto (diretório `node_modules`), ou globalmente.
@@ -38,7 +38,7 @@ Para usar Delégua em modo LAIR, você pode ou instalar o pacote do Delégua Nod
 npm i -g @designliquido/delegua-node
 ```
 
-Ou a [solução completa](https://www.npmjs.com/package/delegua) (recomendado):
+Ou a https://www.npmjs.com/package/delegua[solução completa] (recomendado):
 
 ```
 npm i -g delegua
