@@ -17,7 +17,7 @@ A separação foi necessária porque o núcleo da linguagem é usado em aplicaç
 Delégua Node possui todos os componentes do núcleo da linguagem e mais alguns:
 
 * Um importador, classe responsável por abrir um arquivo de fonte, analisá-lo e, caso o conteúdo esteja semanticamente correto, prover a lista de declarações para os demais componentes. Dentro do importador, vivem outros dois componentes:
-  - Um lexador, ou analisador léxico, que obtém todos os lexemas (ou [radicais](https://pt.wikipedia.org/wiki/Radical_(lingu%C3%ADstica))) do código e os transforma em _tokens_ (ou símbolos), que são unidades de categorização de função linguística, como literais, variáveis, funções, classes etc.
+  - Um lexador, ou analisador léxico, que obtém todos os lexemas (ou https://pt.wikipedia.org/wiki/Radical_(lingu%C3%ADstica)[radicais]) do código e os transforma em _tokens_ (ou símbolos), que são unidades de categorização de função linguística, como literais, variáveis, funções, classes etc.
   - Um _parser_, ou analisador sintático, que confere todos os símbolos definidos pelo lexador e transforma-os em estruturas de alto nível, que serão usadas para a execução lógica do código.
 
 ## Compatibilidade com bibliotecas do JavaScript
