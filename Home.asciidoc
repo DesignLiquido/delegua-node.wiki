@@ -8,17 +8,18 @@ Delégua começou tendo como base o código-fonte de Égua até a versão 1.2.0,
 
 ## O núcleo da linguagem
 
-O que chamamos de núcleo da linguagem https://github.com/DesignLiquido/delegua[é implementado em outro repositório]. Lá temos as definições básicas de lexadores, avaliadores sintáticos e interpretadores. Neste repositório, aumentamos essas capacidades adicionando suporte ao Node.js, como capacidade de trabalhar com diversos arquivos (recurso de importação), suporte à depuração remota e acesso ao NPM.
+O que chamamos de núcleo da linguagem https://github.com/DesignLiquido/delegua[é implementado em outro repositório]. Lá temos as definições básicas de lexadores, avaliadores sintáticos e interpretadores. Neste repositório, aumentamos essas capacidades adicionando suporte ao Node.js, como capacidade de trabalhar com diversos arquivos (recurso de importação), acesso a periféricos (recursos de rede, gráficos, componentes plugados como USB, etc.) suporte à depuração remota e acesso ao ecossistema do NPM.
 
-A separação foi necessária porque o núcleo da linguagem é usado em aplicações que não estão necessariamente no Node.js. Antigamente o recurso era contornado usando o https://browserify.org/[Browserify], mas isso virou um problema ao usar a bibliotecas em aplicações que usam _frameworks_ baseados no Webpack, como React e Vue.js. É possível usar o Browserify, mas fica impossível depurar o código decentemente ao realizar a geração dos fontes pelo Browserify. 
+A separação foi necessária porque o núcleo da linguagem é usado em aplicações que não estão necessariamente no Node.js, especialmente as construídas em navegadores de internet. Antigamente, o recurso era contornado usando o https://browserify.org/[Browserify], mas isso virou um problema ao usar a bibliotecas em aplicações que usam _frameworks_ baseados no Webpack, como React e Vue.js. O que o Browserify faz é simplesmente construir interfaces de mentirinha para determinadas chamadas de API, o que faz com que a experiência de integração de Delégua com essas aplicações feitas para navegadores de internet seja muito difícil. 
 
 ## Componentes internos
 
 Delégua Node possui todos os componentes do núcleo da linguagem e mais alguns:
 
-* Um importador, classe responsável por abrir um arquivo de fonte, analisá-lo e, caso o conteúdo esteja semanticamente correto, prover a lista de declarações para os demais componentes. Dentro do importador, vivem outros dois componentes:
-  - Um lexador, ou analisador léxico, que obtém todos os lexemas (ou https://pt.wikipedia.org/wiki/Radical_(lingu%C3%ADstica)[radicais]) do código e os transforma em _tokens_ (ou símbolos), que são unidades de categorização de função linguística, como literais, variáveis, funções, classes etc.
-  - Um _parser_, ou analisador sintático, que confere todos os símbolos definidos pelo lexador e transforma-os em estruturas de alto nível, que serão usadas para a execução lógica do código.
+* Um importador, classe responsável por abrir um arquivo de fonte, analisá-lo e, caso o conteúdo esteja semanticamente correto, prover a lista de declarações para os demais componentes. Dentro do importador, vive um lexador, ou analisador léxico, que obtém todos os lexemas (ou https://pt.wikipedia.org/wiki/Radical_(lingu%C3%ADstica)[radicais]) do código e os transforma em _tokens_ (ou símbolos), que são unidades de categorização de função linguística, como literais, variáveis, funções, classes etc.
+* Um _parser_, ou analisador sintático com capacidades de importação de arquivos, que confere todos os símbolos definidos pelo lexador e transforma-os em estruturas de alto nível, que serão usadas para a execução lógica do código.
+
+Em geral, o núcleo de Delégua trabalha com um arquivo de cada vez. Já este pacote pode trabalhar com projetos modulares, cujo código é escrito em vários arquivos. 
 
 ## Compatibilidade com bibliotecas do JavaScript
 
@@ -32,24 +33,29 @@ escreva(lodash.get(a, 'b', 'f'));
 // Resultado: c
 ```
 
+`importar()` é uma função nativa especial que empodera Delégua para importar dinamicamente qualquer biblioteca do NPM. Há também a palavra reservada `importar`, que faz o que chamamos de importação _estruturada_ de componentes. A diferença entre ambas é que a importação estruturada faz alguma verificação de tipagem e existência de componentes. No exemplo anterior, poderíamos escrevê-lo usando importação estruturada da seguinte forma:
+
+```js
+// Para isso funcionar, a biblioteca `lodash` precisa estar instalada ou no projeto (diretório `node_modules`), ou globalmente.
+importar tudo como lodash de 'lodash';
+var a = { 'b': 'c' };
+escreva(lodash.get(a, 'b', 'f'));
+// Resultado: c
+```
+
 # Modos de execução
 
-Delégua Node possui quatro modos de execução:
+Delégua Node possui cinco modos de execução:
 
 * LAIR (Leia-Avalie-Imprima-Repita), conhecido em inglês como REPL (Read-Evaluate-Print-Loop);
 * Execução de um arquivo fornecido como parâmetro;
 * Execução de código fornecido como parâmetro;
-* Tradução de um arquivo em um dialeto para outro dialeto.
+* Tradução de um arquivo em um dialeto para outro dialeto;
+* Execução da suíte de testes unitários.
 
-Para usar Delégua em modo LAIR, você pode ou instalar o pacote do Delégua Node:
+Para usar Delégua em modo LAIR, recomendamos instalar [o pacote da solução completa de Delégua](https://www.npmjs.com/package/delegua), que possui Delégua Node configurado com todas as bibliotecas de Delégua para Node.js:
 
-```
-npm i -g @designliquido/delegua-node
-```
-
-Ou a https://www.npmjs.com/package/delegua[solução completa] (recomendado):
-
-```
+```sh
 npm i -g delegua
 ```
 
@@ -59,7 +65,7 @@ Após a instalação, use o comando:
 delegua
 ```
 
-Inspirado em Python, o modo LAIR de Delégua funciona basicamente como uma calculadora. Não é preciso usar a instrução `escreva()` para saber o resultado de cada linha (Égua requer a instrução `escreva()`).
+Inspirado em Python, o modo LAIR de Delégua funciona basicamente como uma calculadora e interface de comandos. Não é preciso usar a instrução `escreva()` para saber o resultado de cada linha.
 
 ```js
 delegua> 2+2
