@@ -1,0 +1,3 @@
+Delégua Node suporta um tipo de arquivo com sufixo duplo: `.teste.delegua`. Isso diz a Delégua Node que o arquivo deve ser tratado com o uso de uma biblioteca a mais chamada `testes`. `testes` é implementada no núcleo de Delégua, mas não está disponível para arquivos `.delegua` tradicionais. 
+
+Delégua Node possui o comando `delegua testar`, que lê recursivamente o diretório corrente de execução, buscando arquivos `.teste.delegua` e executando os testes conforme escritos. Cada função `teste()` executada sem erros é considerada como bem sucedida. Caso `teste()` tenha alguma exceção, a suíte reporta falha. 
