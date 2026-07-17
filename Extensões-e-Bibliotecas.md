@@ -2,7 +2,7 @@ Neste tópico é que Delégua nasceu.
 
 Égua, até a versão 1.2.0, tinha duas bibliotecas apenas: tempo e eguamat. Ambas vivem no código-fonte da linguagem. Novos métodos e funcionalidades, portanto, requerem uma atualização na linguagem como um todo. 
 
-Em Delégua Node, cada biblioteca é um pacote NPM, desenvolvido à parte. Isso permite não apenas usar os mais de 1.5 milhões de pacotes do ecossistema do NPM, mas também qualquer pessoa começar sua própria biblioteca sem precisar da equipe do Delégua para fazê-lo. 
+Em Delégua Node, cada biblioteca pode ou não ser um pacote NPM, desenvolvido à parte. Isso permite não apenas usar os mais de 1.5 milhões de pacotes do ecossistema do NPM, mas também qualquer pessoa começar sua própria biblioteca sem precisar da equipe do Delégua para fazê-lo. 
 
 Atualmente, as duas bibliotecas originais de Égua foram portadas para pacotes NPM, para que possam ser usadas com Delégua:
 
@@ -33,10 +33,38 @@ m.raizQuadrada(9) // Imprime 3
 
 # Importando bibliotecas
 
+## Importação dinâmica
+
 A função `importar()` em Égua permite a importação de outros arquivos com a extensão `.egua` e as bibliotecas-padrão. Em Delégua, `importar()` permite a importação de:
 
 - Arquivos com a extensão `.delegua`;
 - Arquivos com a extensão `.egua`;
 - Bibliotecas do NPM.
 
-Por ora, não há bibliotecas específicas implementadas em Delégua.
+No entanto, capacidades de análise semântica são reduzidas com este modo de importação.
+
+Um exemplo de uso já foi mencionado no tópico anterior:
+
+```js
+var m = importar('matematica')
+m.raizQuadrada(9) // Imprime 3
+```
+
+## Importação estruturada
+
+Inspirada no TypeScript, a importação estruturada permite importar apenas alguns elementos de determinada biblioteca, através do operador de desestruturação de Delégua. Isso permite o uso do analisador semântico para uma melhor compreensão automatizada do código, ajudando a evitar erros antes que eles ocorram.
+
+Usando como base o mesmo exemplo da importação dinâmica, podemos importar a biblioteca de matemática de Delégua da seguinte forma:
+
+```js
+importar tudo como m de matematica
+m.raizQuadrada(9) // Imprime 3
+```
+
+E se quisermos apenas o método `raizQuedrada`, e não o módulo inteiro de matemática, podemos fazer da seguinte forma:
+
+
+```js
+importar { raizQuadrada } de matematica
+raizQuadrada(9) // Imprime 3
+```
