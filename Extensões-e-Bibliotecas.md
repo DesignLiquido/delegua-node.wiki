@@ -57,7 +57,7 @@ Inspirada no TypeScript, a importação estruturada permite importar apenas algu
 Usando como base o mesmo exemplo da importação dinâmica, podemos importar a biblioteca de matemática de Delégua da seguinte forma:
 
 ```js
-importar tudo como m de matematica
+importar tudo como m de 'matematica'
 m.raizQuadrada(9) // Imprime 3
 ```
 
@@ -65,6 +65,6 @@ E se quisermos apenas o método `raizQuedrada`, e não o módulo inteiro de mate
 
 
 ```js
-importar { raizQuadrada } de matematica
+importar { raizQuadrada } de 'matematica'
 raizQuadrada(9) // Imprime 3
 ```
